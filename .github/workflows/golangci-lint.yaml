@@ -113,7 +113,7 @@ jobs:
       contents: read
       pull-requests: read # only-new-issues fetches the pull request's diff
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # only-new-issues matches issues against the pull request's
           # diff, whose line numbers are the head's. The default merge
@@ -121,11 +121,11 @@ jobs:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
           persist-credentials: false
 
-      - uses: projectdiscovery/actions/setup/go@v1
+      - uses: projectdiscovery/actions/setup/go@v1.31.0
         with:
           go-version-file: ${{ format('{0}/go.mod', inputs.working-directory || '.') }}
 
-      - uses: projectdiscovery/actions/golangci-lint/v2@v1
+      - uses: projectdiscovery/actions/golangci-lint/v2@v1.31.0
         with:
           version: ${{ inputs.version }}
           version-file: ${{ inputs.version-file }}
